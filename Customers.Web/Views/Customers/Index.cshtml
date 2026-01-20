@@ -1,0 +1,97 @@
+﻿@model List<Customers.Web.Models.CustomerViewModel>
+
+@{
+    ViewData["Title"] = "Customers";
+    var i = 1;
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h2 class="mb-0">Customers</h2>
+            <small class="text-muted">List Of customers </small>
+        </div>
+
+        <a class="btn btn-primary" href="/Customers/Create">
+            + Create New Customer
+        </a>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-end mb-2 text-muted small">
+                Total: <strong class="ms-1">@Model.Count</strong>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    No active customers found.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:60px">#</th>
+                                <th>Full Name</th>
+                                <th style="width:180px">Phone</th>
+                                <th style="width:250px">Email</th>
+                                <th>Address</th>
+                                <th style="width:180px" class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model)
+                            {
+                                <tr>
+                                    <td class="text-muted">@i</td>
+
+                                    <td>
+                                        <div class="fw-semibold">@c.FullName</div>
+                                    </td>
+
+                                    <td>@c.PhoneNumber</td>
+
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(c.Email))
+                                        {
+                                            <a href="mailto:@c.Email">@c.Email</a>
+                                        }
+                                    </td>
+
+                                    <td>@c.Address</td>
+
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           href="/Customers/Edit/@c.Id">
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                              asp-action="Delete"
+                                              class="d-inline">
+                                            <input type="hidden" name="id" value="@c.Id" />
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Delete this customer?')">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
